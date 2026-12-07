@@ -1,0 +1,2 @@
+delivered_orders,known_orders,unknown_estimates,late_orders,on_time_orders,late_rate,on_time_rate,avg_delivery_days,avg_review,revenue,revenue_at_risk,calendar_late_rate
+1177,1174,3,127,1047,0.10817717206132879,0.8918228279386712,13.427853299351527,4.145741878841089,301750.34,15714.36,0.09880749574105621

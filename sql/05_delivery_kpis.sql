@@ -1,0 +1,2 @@
+-- 05 delivery kpis
+SELECT COUNT(*) AS delivered_orders,COUNT(is_late) AS known_orders,COUNT(*)-COUNT(is_late) AS unknown_estimates,SUM(is_late) AS late_orders,SUM(is_late=0) AS on_time_orders,AVG(is_late) AS late_rate,1-AVG(is_late) AS on_time_rate,AVG(delivery_days) AS avg_delivery_days,AVG(review_score) AS avg_review,ROUND(SUM(revenue),2) AS revenue,ROUND(SUM(revenue_at_risk),2) AS revenue_at_risk,AVG(calendar_late) AS calendar_late_rate FROM fact_orders;

@@ -1,0 +1,9 @@
+table_name,rows
+orders,1200
+order_items,1440
+order_reviews,1192
+order_payments,1372
+customers,1200
+sellers,24
+products,80
+category_name_translation,8

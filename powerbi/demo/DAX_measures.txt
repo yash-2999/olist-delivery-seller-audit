@@ -1,0 +1,39 @@
+Delivered Orders = COUNTROWS(Orders)
+
+Known Orders = COUNT(Orders[is_late])
+
+Late Orders = CALCULATE(COUNTROWS(Orders), Orders[is_late] = 1)
+
+Late Rate = DIVIDE([Late Orders], [Known Orders])
+
+On-Time Rate = DIVIDE(CALCULATE(COUNTROWS(Orders), Orders[is_late] == 0), [Known Orders])
+
+Revenue = SUM(Orders[revenue])
+
+Avg Review = AVERAGE(Orders[review_score])
+
+Avg Delivery Days = AVERAGE(Orders[delivery_days])
+
+Avg Estimated Days = AVERAGEX(FILTER(Orders, NOT ISBLANK(Orders[estimated_days]) && NOT ISBLANK(Orders[delivery_days])), Orders[estimated_days])
+
+Comparable Actual Days = AVERAGEX(FILTER(Orders, NOT ISBLANK(Orders[estimated_days]) && NOT ISBLANK(Orders[delivery_days])), Orders[delivery_days])
+
+Revenue at Risk = SUM(Orders[revenue_at_risk])
+
+Reviewed Orders = COUNT(Orders[review_score])
+
+Linked Orders = DISTINCTCOUNT(Items[order_id])
+
+Linked Known Orders = CALCULATE(DISTINCTCOUNT(Items[order_id]), NOT ISBLANK(Items[is_late]))
+
+Linked Late Orders = CALCULATE(DISTINCTCOUNT(Items[order_id]), Items[is_late] = 1)
+
+Linked Late Rate = DIVIDE([Linked Late Orders], [Linked Known Orders])
+
+Linked Avg Review = AVERAGEX(VALUES(Items[order_id]), CALCULATE(MAX(Items[review_score])))
+
+Allocated Revenue = SUM(Items[revenue])
+
+Allocated Exposure = SUM(Items[revenue_at_risk])
+
+Eligible Late Rate = IF([Linked Known Orders] >= 30, [Linked Late Rate])

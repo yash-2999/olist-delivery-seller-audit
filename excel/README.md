@@ -1,0 +1,6 @@
+# Excel
+`olist_audit_demo.xlsx` is a populated synthetic demonstration. It includes four native PivotTables, seven sheets, a formula-driven scorecard and four charts. The workbook was inspected and its summary totals match SQL 05. Desktop Excel itself was not available here.
+
+To generate with real data: run the project pipeline first. On a Windows computer with Excel and pywin32 installed, run `py src/excel_windows.py --mode real`; the local COM script creates a new workbook and is not tested in this environment. The original generator `src/workbook.py` needs artifact_tool, which is not a standard dependency.
+
+Manual alternative: import `outputs/real/clean_orders.csv`, `seller_orders.csv`, and a category-order grouped export from `clean_items.csv` (group by category and order_id, sum revenue, max is_late and review_score). Rebuild the same four PivotTables using averages for late rate and review; use seller-order rows to calculate seller counts and allocated revenue via COUNTIFS/SUMIFS. Follow the labels, formulas and layout in the demo, changing ranges to fit. Rebuild summary charts from query outputs 06,07,09,18 and replace any demo labels. Do not reuse demo values. Compare overall summary against query 05.

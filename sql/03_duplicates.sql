@@ -1,0 +1,2 @@
+-- 03 duplicates
+SELECT 'orders' AS entity,COUNT(*) AS duplicated_keys,COALESCE(SUM(n-1),0) AS extra_rows FROM (SELECT order_id,COUNT(*) n FROM orders GROUP BY order_id HAVING n>1) UNION ALL SELECT 'reviews',COUNT(*),COALESCE(SUM(n-1),0) FROM (SELECT order_id,COUNT(*) n FROM order_reviews GROUP BY order_id HAVING n>1) UNION ALL SELECT 'payments',COUNT(*),COALESCE(SUM(n-1),0) FROM (SELECT order_id,COUNT(*) n FROM order_payments GROUP BY order_id HAVING n>1);

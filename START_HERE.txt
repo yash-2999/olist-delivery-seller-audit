@@ -1,0 +1,12 @@
+OLIST DELIVERY-PROMISE AUDIT
+===========================
+1. Open outputs/demo/dashboard.html in a browser (offline, four pages).
+2. Open excel/olist_audit_demo.xlsx in Microsoft Excel.
+3. Read README.md for metric definitions, data download, and real-data build.
+4. Read outputs/demo/findings.md for example findings (SYNTHETIC ONLY).
+5. Read powerbi/README.md before opening the unverified PBIP project draft.
+
+IMPORTANT: The demo is not the Olist dataset. The original Kaggle download was
+blocked in the build environment. Download the real files to data/raw/ and run
+py -m pip install -r requirements.txt, then py build_all.py. The native .pbix
+must be saved and validated in Power BI Desktop; it is not included.

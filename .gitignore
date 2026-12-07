@@ -1,0 +1,17 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+data/raw/
+outputs/real/
+powerbi/real/
+powerbi/**/.pbi/
+excel/*real.xlsx
+*.pbix
+
+!outputs/real/
+!outputs/real/dashboard.html
+!outputs/real/findings.md
+
+outputs/real/*
+!outputs/real/dashboard.html
+!outputs/real/findings.md

@@ -1,0 +1,68 @@
+{
+  "mode": "demo",
+  "rows": {
+    "orders": 1200,
+    "order_items": 1440,
+    "order_reviews": 1192,
+    "order_payments": 1372,
+    "customers": 1200,
+    "sellers": 24,
+    "products": 80,
+    "category_name_translation": 8
+  },
+  "sha256": {
+    "olist_orders_dataset.csv": "24803fd603376aa0868a5ba76dc7ed23eb8ce09a77c5aa606256fdd64f617f39",
+    "olist_order_items_dataset.csv": "ac4467bff97ee2d53b739aa7a3f87dc1405a4d83f74784d80c9677ea4a09a856",
+    "olist_order_reviews_dataset.csv": "ef912f6c595c8bdda71f1f0fbe43b3bb47249b438efddeed136bc2dc2f3389f1",
+    "olist_order_payments_dataset.csv": "5274abaa6b00907f600acaa3636cc90bfb9481ea67b4dc5eb85f8316ce756c41",
+    "olist_customers_dataset.csv": "75a0452c53127cfca84c20a29856955219a375350edea1fb2f354e27713139ee",
+    "olist_sellers_dataset.csv": "034a945e8df033b1e1ae08d52bb58bd1addfca17015d2fa05f59ba018348d65d",
+    "olist_products_dataset.csv": "35e8af8c1a77ec9956539be1c072c216137a4e9a58afa36701eec533b7184cc1",
+    "product_category_name_translation.csv": "b7b1c7247fcd0c0a5b5aa539c0ab9f149e901a99f40660d10be0e9aea078079b"
+  },
+  "checks": [
+    "SQL/Pandas order IDs and seven metrics match",
+    "one row per order",
+    "item and order revenue reconcile",
+    "item and order exposure reconcile",
+    "all 18 queries executed"
+  ],
+  "threshold_sensitivity": [
+    {
+      "threshold": 30,
+      "eligible_sellers": 24,
+      "top10": [
+        "DEMO-S02",
+        "DEMO-S01",
+        "DEMO-S03",
+        "DEMO-S00",
+        "DEMO-S11",
+        "DEMO-S21",
+        "DEMO-S04",
+        "DEMO-S07",
+        "DEMO-S10",
+        "DEMO-S19"
+      ]
+    },
+    {
+      "threshold": 50,
+      "eligible_sellers": 18,
+      "top10": [
+        "DEMO-S02",
+        "DEMO-S01",
+        "DEMO-S03",
+        "DEMO-S11",
+        "DEMO-S21",
+        "DEMO-S04",
+        "DEMO-S10",
+        "DEMO-S13",
+        "DEMO-S08",
+        "DEMO-S12"
+      ]
+    }
+  ],
+  "top10_overlap": 7,
+  "top10_late_order_share": 0.6692913385826772,
+  "late_orders_touched_by_top10": 85,
+  "total_late_orders": 127
+}

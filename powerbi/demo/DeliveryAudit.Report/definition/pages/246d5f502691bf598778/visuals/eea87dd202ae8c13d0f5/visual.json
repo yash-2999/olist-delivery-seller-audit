@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "eea87dd202ae8c13d0f5",
+  "position": {
+    "x": 20,
+    "y": 205,
+    "z": 800,
+    "width": 610,
+    "height": 239,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Items"
+                    }
+                  },
+                  "Property": "seller_id"
+                }
+              },
+              "queryRef": "Items.seller_id",
+              "nativeQueryRef": "seller_id",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Items"
+                    }
+                  },
+                  "Property": "seller_state"
+                }
+              },
+              "queryRef": "Items.seller_state",
+              "nativeQueryRef": "seller_state",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Items"
+                    }
+                  },
+                  "Property": "Linked Known Orders"
+                }
+              },
+              "queryRef": "Items.Linked Known Orders",
+              "nativeQueryRef": "Linked Known Orders",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Items"
+                    }
+                  },
+                  "Property": "Eligible Late Rate"
+                }
+              },
+              "queryRef": "Items.Eligible Late Rate",
+              "nativeQueryRef": "Eligible Late Rate",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Items"
+                    }
+                  },
+                  "Property": "Linked Avg Review"
+                }
+              },
+              "queryRef": "Items.Linked Avg Review",
+              "nativeQueryRef": "Linked Avg Review",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Items"
+                    }
+                  },
+                  "Property": "Allocated Revenue"
+                }
+              },
+              "queryRef": "Items.Allocated Revenue",
+              "nativeQueryRef": "Allocated Revenue",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Seller scorecard'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "name": "DeliveryAudit",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Orders",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "purchase_date",
+            "dataType": "dateTime",
+            "sourceColumn": "purchase_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "purchase_month",
+            "dataType": "string",
+            "sourceColumn": "purchase_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_city",
+            "dataType": "string",
+            "sourceColumn": "customer_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delivery_days",
+            "dataType": "double",
+            "sourceColumn": "delivery_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estimated_days",
+            "dataType": "double",
+            "sourceColumn": "estimated_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "signed_delay_days",
+            "dataType": "double",
+            "sourceColumn": "signed_delay_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_late",
+            "dataType": "int64",
+            "sourceColumn": "is_late",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "calendar_late",
+            "dataType": "int64",
+            "sourceColumn": "calendar_late",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_score",
+            "dataType": "int64",
+            "sourceColumn": "review_score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "sourceColumn": "revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_total",
+            "dataType": "double",
+            "sourceColumn": "payment_total",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delay_days",
+            "dataType": "double",
+            "sourceColumn": "delay_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delay_bucket",
+            "dataType": "string",
+            "sourceColumn": "delay_bucket",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revenue_at_risk",
+            "dataType": "double",
+            "sourceColumn": "revenue_at_risk",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Delivered Orders",
+            "expression": "COUNTROWS(Orders)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Known Orders",
+            "expression": "COUNT(Orders[is_late])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Late Orders",
+            "expression": "CALCULATE(COUNTROWS(Orders), Orders[is_late] = 1)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Late Rate",
+            "expression": "DIVIDE([Late Orders], [Known Orders])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "On-Time Rate",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(Orders), Orders[is_late] == 0), [Known Orders])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Revenue",
+            "expression": "SUM(Orders[revenue])",
+            "formatString": "\"R$ \"#,##0.00"
+          },
+          {
+            "name": "Avg Review",
+            "expression": "AVERAGE(Orders[review_score])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Avg Delivery Days",
+            "expression": "AVERAGE(Orders[delivery_days])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Avg Estimated Days",
+            "expression": "AVERAGEX(FILTER(Orders, NOT ISBLANK(Orders[estimated_days]) && NOT ISBLANK(Orders[delivery_days])), Orders[estimated_days])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Comparable Actual Days",
+            "expression": "AVERAGEX(FILTER(Orders, NOT ISBLANK(Orders[estimated_days]) && NOT ISBLANK(Orders[delivery_days])), Orders[delivery_days])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Revenue at Risk",
+            "expression": "SUM(Orders[revenue_at_risk])",
+            "formatString": "\"R$ \"#,##0.00"
+          },
+          {
+            "name": "Reviewed Orders",
+            "expression": "COUNT(Orders[review_score])",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"/mnt/data/olist-delivery-seller-audit/outputs/demo/clean_orders.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Headers, {\"order_id\", \"purchase_date\", \"purchase_month\", \"customer_state\", \"customer_city\", \"delivery_days\", \"estimated_days\", \"signed_delay_days\", \"is_late\", \"calendar_late\", \"review_score\", \"revenue\", \"payment_total\", \"delay_days\", \"delay_bucket\", \"revenue_at_risk\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"order_id\", type text}, {\"purchase_date\", type date}, {\"purchase_month\", type text}, {\"customer_state\", type text}, {\"customer_city\", type text}, {\"delivery_days\", type number}, {\"estimated_days\", type number}, {\"signed_delay_days\", type number}, {\"is_late\", Int64.Type}, {\"calendar_late\", Int64.Type}, {\"review_score\", Int64.Type}, {\"revenue\", type number}, {\"payment_total\", type number}, {\"delay_days\", type number}, {\"delay_bucket\", type text}, {\"revenue_at_risk\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Items",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "purchase_date",
+            "dataType": "dateTime",
+            "sourceColumn": "purchase_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seller_state",
+            "dataType": "string",
+            "sourceColumn": "seller_state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_late",
+            "dataType": "int64",
+            "sourceColumn": "is_late",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_score",
+            "dataType": "int64",
+            "sourceColumn": "review_score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "sourceColumn": "revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revenue_at_risk",
+            "dataType": "double",
+            "sourceColumn": "revenue_at_risk",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Linked Orders",
+            "expression": "DISTINCTCOUNT(Items[order_id])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Linked Known Orders",
+            "expression": "CALCULATE(DISTINCTCOUNT(Items[order_id]), NOT ISBLANK(Items[is_late]))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Linked Late Orders",
+            "expression": "CALCULATE(DISTINCTCOUNT(Items[order_id]), Items[is_late] = 1)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Linked Late Rate",
+            "expression": "DIVIDE([Linked Late Orders], [Linked Known Orders])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Linked Avg Review",
+            "expression": "AVERAGEX(VALUES(Items[order_id]), CALCULATE(MAX(Items[review_score])))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Allocated Revenue",
+            "expression": "SUM(Items[revenue])",
+            "formatString": "\"R$ \"#,##0.00"
+          },
+          {
+            "name": "Allocated Exposure",
+            "expression": "SUM(Items[revenue_at_risk])",
+            "formatString": "\"R$ \"#,##0.00"
+          },
+          {
+            "name": "Eligible Late Rate",
+            "expression": "IF([Linked Known Orders] >= 30, [Linked Late Rate])",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Items",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"/mnt/data/olist-delivery-seller-audit/outputs/demo/clean_items.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Headers, {\"order_id\", \"purchase_date\", \"seller_id\", \"seller_state\", \"category\", \"is_late\", \"review_score\", \"revenue\", \"revenue_at_risk\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"order_id\", type text}, {\"purchase_date\", type date}, {\"seller_id\", type text}, {\"seller_state\", type text}, {\"category\", type text}, {\"is_late\", Int64.Type}, {\"review_score\", Int64.Type}, {\"revenue\", type number}, {\"revenue_at_risk\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Date",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"/mnt/data/olist-delivery-seller-audit/outputs/demo/date_dim.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Headers, {\"date\", \"year\", \"month\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"date\", type date}, {\"year\", Int64.Type}, {\"month\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Date_Orders",
+        "fromTable": "Orders",
+        "fromColumn": "purchase_date",
+        "toTable": "Date",
+        "toColumn": "date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Orders_Items",
+        "fromTable": "Items",
+        "fromColumn": "order_id",
+        "toTable": "Orders",
+        "toColumn": "order_id",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

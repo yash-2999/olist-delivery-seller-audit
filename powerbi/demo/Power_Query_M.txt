@@ -1,0 +1,26 @@
+Orders
+let
+    Source = Csv.Document(File.Contents("/mnt/data/olist-delivery-seller-audit/outputs/demo/clean_orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Selected = Table.SelectColumns(Headers, {"order_id", "purchase_date", "purchase_month", "customer_state", "customer_city", "delivery_days", "estimated_days", "signed_delay_days", "is_late", "calendar_late", "review_score", "revenue", "payment_total", "delay_days", "delay_bucket", "revenue_at_risk"}),
+    Typed = Table.TransformColumnTypes(Selected, {{"order_id", type text}, {"purchase_date", type date}, {"purchase_month", type text}, {"customer_state", type text}, {"customer_city", type text}, {"delivery_days", type number}, {"estimated_days", type number}, {"signed_delay_days", type number}, {"is_late", Int64.Type}, {"calendar_late", Int64.Type}, {"review_score", Int64.Type}, {"revenue", type number}, {"payment_total", type number}, {"delay_days", type number}, {"delay_bucket", type text}, {"revenue_at_risk", type number}}, "en-US")
+in
+    Typed
+
+Items
+let
+    Source = Csv.Document(File.Contents("/mnt/data/olist-delivery-seller-audit/outputs/demo/clean_items.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Selected = Table.SelectColumns(Headers, {"order_id", "purchase_date", "seller_id", "seller_state", "category", "is_late", "review_score", "revenue", "revenue_at_risk"}),
+    Typed = Table.TransformColumnTypes(Selected, {{"order_id", type text}, {"purchase_date", type date}, {"seller_id", type text}, {"seller_state", type text}, {"category", type text}, {"is_late", Int64.Type}, {"review_score", Int64.Type}, {"revenue", type number}, {"revenue_at_risk", type number}}, "en-US")
+in
+    Typed
+
+Date
+let
+    Source = Csv.Document(File.Contents("/mnt/data/olist-delivery-seller-audit/outputs/demo/date_dim.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Selected = Table.SelectColumns(Headers, {"date", "year", "month"}),
+    Typed = Table.TransformColumnTypes(Selected, {{"date", type date}, {"year", Int64.Type}, {"month", type text}}, "en-US")
+in
+    Typed
