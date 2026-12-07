@@ -84,10 +84,11 @@ Excel workbook regeneration: `py src/workbook.py --mode real` uses the `artifact
 
 Demo preview only — 1,177 delivered test orders; 127 late among 1,174 known estimates; 10.82% late; R$15,714.36 exposure. These numbers have no empirical meaning for Olist.
 
-![Demo overview](powerbi/screenshots/demo/01_overview.png)
-![Demo delivery performance](powerbi/screenshots/demo/02_delivery_performance.png)
-![Demo seller/category](powerbi/screenshots/demo/03_seller_and_category_scorecard.png)
-![Demo customer impact](powerbi/screenshots/demo/04_customer_impact.png)
+![Demo overview](powerbi/screenshots/demo/OVERVIEW.png)
+![Demo delivery performance](powerbi/screenshots/demo/Delivery%20performance.png)
+![Demo seller/category](powerbi/screenshots/demo/ScoreCard.png)
+![Demo customer impact](powerbi/screenshots/demo/Impact.png)
+
 
 ## 8. Proposed actions
 Use the real-run findings to choose thresholds: watchlist sellers with at least 30 known orders and late rate 1.5× network baseline; compare with N=50. Test state-specific estimated dates using transit-time percentiles, examine category fulfilment, reach out before late customers review, track monthly on-time KPI, reassess sellers after four weeks, and diagnose handoffs before attributing blame. These are proposed pilots, not demonstrated causal interventions.
